@@ -148,6 +148,11 @@ aside h3{margin:0 0 14px;font-size:1.5rem;letter-spacing:-.03em;display:flex;jus
 .modal form{margin-top:16px}
 .modal p{margin:12px 0 0}
 .modal .mini{margin-top:16px}
+.verify-box{margin-top:14px;padding:16px;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--fg)}
+.code-pill{display:inline-block;margin-top:8px;padding:6px 12px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-weight:800;letter-spacing:.12em}
+.verify-box input{margin-top:10px;padding:11px 16px;font-size:.9rem;text-transform:uppercase}
+.verify-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.verify-row .mini{margin-top:0}
 </style>
 </head>
 <body>
@@ -282,10 +287,19 @@ aside h3{margin:0 0 14px;font-size:1.5rem;letter-spacing:-.03em;display:flex;jus
     return 'fb_'+h;
   }
 
+  function genDisbandId(){
+    var digits=String(Math.floor(100000+Math.random()*900000));
+    var letters='ABCDEFGHJKLMNPQRSTUVWXYZ';
+    var l1=letters[Math.floor(Math.random()*letters.length)];
+    var l2=letters[Math.floor(Math.random()*letters.length)];
+    return digits+l1+l2;
+  }
+
   var A={
     uid:getSession(),
     members:readJson(STORE_MEMBERS,[]),
     clans:readJson(STORE_CLANS,[]),
+    disband:null,
     err:'',
     mode:'login',
     msg:''
@@ -308,28 +322,67 @@ aside h3{margin:0 0 14px;font-size:1.5rem;letter-spacing:-.03em;display:flex;jus
     renderAll();
   }
 
+  function executeDisband(clanId){
+    A.clans=A.clans.filter(function(x){return x.id!==clanId});
+    A.members=A.members.map(function(x){return x.clanId===clanId?Object.assign({},x,{clanId:null}):x});
+    A.disband=null;
+    persist();
+    say($('status'),'Clan disbanded.');
+    renderAll();
+  }
+
+  function startDisband(clan){
+    A.disband={
+      clanId:clan.id,
+      code:genDisbandId(),
+      err:''
+    };
+    renderAll();
+  }
+
   function renderClans(){
     var g=$('clanGrid'),st=$('status');g.textContent='';
-    say(st,A.err||(logged()?'Signed in as '+me().tag:'Log in or register an account to create or join clans.'),!!A.err);
+    if(!st.textContent||st.className.indexOf('err')===-1){
+      say(st,A.err||(logged()?'Signed in as '+me().tag:'Log in or register an account to create or join clans.'),!!A.err);
+    }
     var m=me(),mine=clanOf(m);
     if(!A.clans.length){g.appendChild(h('p',{class:'note'},'No clans yet. Be the first to register one below.'));return}
     A.clans.slice().sort(function(a,b){return (a.createdAt||0)-(b.createdAt||0)}).forEach(function(c){
       var mem=A.members.filter(function(x){return x.clanId===c.id}),acts=h('div',{class:'acts'});
       if(logged()){
-        if(c.id===A.uid){var d=btn('Disband',function(){
-          if(d.textContent!=='Sure?'){d.textContent='Sure?';setTimeout(function(){d.textContent='Disband'},3000);return}
-          A.clans=A.clans.filter(function(x){return x.id!==A.uid});
-          A.members=A.members.map(function(x){return x.clanId===A.uid?Object.assign({},x,{clanId:null}):x});
-          persist();
-          renderAll();
-        });acts.appendChild(d)}
+        if(c.id===A.uid){
+          acts.appendChild(btn('Disband',function(){startDisband(c)}));
+        }
         else if(m&&m.clanId===c.id)acts.appendChild(btn('Leave',function(){updMember({clanId:null})}));
         else if(!mine)acts.appendChild(btn('Join',function(){updMember({clanId:c.id})},1));
       }
-      g.appendChild(h('div',{class:'card'},[
+      var cardNodes=[
         h('div',{class:'ic'},c.tag||'?'),h('h3',{},c.name||'Clan'),h('p',{},c.desc||''),
         h('div',{class:'meta'},mem.length+' member'+(mem.length===1?'':'s')+' · led by '+nameOf(c.id)),
-        h('div',{class:'chips'},mem.slice(0,8).map(function(x){return h('span',{},x.tag||'?')})),acts]));
+        h('div',{class:'chips'},mem.slice(0,8).map(function(x){return h('span',{},x.tag||'?')})),acts
+      ];
+      if(A.disband&&A.disband.clanId===c.id){
+        var inp=h('input',{type:'text',maxlength:'10',placeholder:'Enter ID code','aria-label':'Disband ID code',autocomplete:'off'});
+        var confirmBtn=btn('Confirm disband',function(){
+          var val=inp.value.trim().toUpperCase();
+          if(val!==A.disband.code){
+            A.disband.err='ID code does not match.';
+            renderAll();
+            return;
+          }
+          executeDisband(c.id);
+        },1);
+        var cancelBtn=btn('Cancel',function(){A.disband=null;renderAll()});
+        var box=h('div',{class:'verify-box'},[
+          h('b',{},'Disband ID Verification'),
+          h('div',{class:'code-pill'},A.disband.code),
+          inp,
+          h('div',{class:'verify-row'},[confirmBtn,cancelBtn]),
+          A.disband.err?h('p',{class:'note err'},A.disband.err):null
+        ].filter(Boolean));
+        cardNodes.push(box);
+      }
+      g.appendChild(h('div',{class:'card'},cardNodes));
     });
   }
 
@@ -343,7 +396,7 @@ aside h3{margin:0 0 14px;font-size:1.5rem;letter-spacing:-.03em;display:flex;jus
       var m=me(),c=clanOf(m);
       b.appendChild(h('p',{},'Signed in as '+m.tag));
       b.appendChild(h('p',{class:'note'},c?'Clan: '+c.name+' ['+c.tag+']':'No clan yet. Join one or register your own.'));
-      b.appendChild(btn('Log out',function(){A.uid=null;setSession(null);renderAll()}));
+      b.appendChild(btn('Log out',function(){A.uid=null;A.disband=null;setSession(null);renderAll()}));
       return;
     }
     b.appendChild(h('div',{class:'seg'},[tab('login','Log in'),tab('register','Register')]));
