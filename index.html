@@ -19,8 +19,8 @@
 :root[data-motion="off"]{--dur:0s}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 90px);scroll-behavior:smooth;font-size:var(--fs)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-button,a,input,textarea{outline:none}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+button,a,input,textarea,select{outline:none}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.55;transition:background .4s,color .4s;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:40}
 a{color:inherit}
@@ -87,12 +87,13 @@ section{padding:90px 0 40px}
 .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
 h2{font-size:clamp(2rem,7vw,3.4rem);margin:0 0 14px;font-weight:800;letter-spacing:-.04em;line-height:1.05}
 section>p{color:var(--muted);max-width:540px;margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:36px}
 .card{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--soft);padding:28px;border-radius:32px;transition:transform .4s cubic-bezier(.3,1.5,.5,1),background .3s,color .3s}
 .card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--x,50%) var(--y,0%),var(--soft),transparent 70%);opacity:0;transition:opacity .3s}
 .card:hover{transform:translateY(-8px) scale(1.02);background:var(--fg);color:var(--bg)}
 .card:hover p{color:var(--bg);opacity:.8}
-.card .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--fg);color:var(--bg);font-weight:800;margin-bottom:20px;transition:background .3s,color .3s,transform .5s}
+.card .ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--fg);color:var(--bg);font-weight:800;margin-bottom:20px;overflow:hidden;transition:background .3s,color .3s,transform .5s}
+.card .ic img{width:100%;height:100%;object-fit:cover;display:block}
 .card:hover .ic{background:var(--bg);color:var(--fg);transform:rotate(360deg)}
 .card h3{margin:0 0 6px;font-size:1.25rem}
 .card p{margin:0;color:var(--muted)}
@@ -100,10 +101,10 @@ section>p{color:var(--muted);max-width:540px;margin:0}
 .reveal.in{opacity:1;transform:none}
 :root[data-motion="off"] .reveal{opacity:1;transform:none}
 form{display:grid;gap:12px;max-width:480px;margin-top:28px}
-input,textarea{font:inherit;color:var(--fg);background:var(--soft);border:1px solid var(--line);padding:15px 22px;width:100%;border-radius:26px;transition:box-shadow .3s,border-color .3s}
-input{border-radius:999px}
-input:focus,textarea:focus{outline:none;border-color:var(--fg);box-shadow:0 0 0 4px var(--soft)}
-form button{font:inherit;font-weight:700;padding:16px;border-radius:999px;border:0;background:var(--fg);color:var(--bg);cursor:pointer;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+input,textarea,select{font:inherit;color:var(--fg);background:var(--soft);border:1px solid var(--line);padding:14px 20px;width:100%;border-radius:24px;transition:box-shadow .3s,border-color .3s}
+input,select{border-radius:999px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--fg);box-shadow:0 0 0 4px var(--soft)}
+form button{font:inherit;font-weight:700;padding:15px;border-radius:999px;border:0;background:var(--fg);color:var(--bg);cursor:pointer;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 form button:hover{transform:scale(1.03)}
 form button:active{transform:scale(.96)}
 footer{text-align:center;padding:60px 20px 40px;color:var(--muted);font-size:.85rem}
@@ -128,7 +129,7 @@ aside h3{margin:0 0 14px;font-size:1.5rem;letter-spacing:-.03em;display:flex;jus
 .reset{margin-top:20px;width:100%;font:inherit;font-weight:700;padding:15px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--fg);cursor:pointer;transition:background .3s,color .3s}
 .reset:hover{background:var(--fg);color:var(--bg)}
 
-.note{color:var(--muted);font-size:.9rem;margin:14px 0 0}
+.note{color:var(--muted);font-size:.9rem;margin:12px 0 0}
 .note.err{color:var(--fg);font-weight:700}
 .card .ic{font-size:.78rem}
 .meta{font-size:.8rem;color:var(--muted);margin-top:10px}
@@ -136,23 +137,28 @@ aside h3{margin:0 0 14px;font-size:1.5rem;letter-spacing:-.03em;display:flex;jus
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .chips span{border:1px solid currentColor;border-radius:999px;padding:2px 10px;font-size:.75rem;opacity:.85}
 .acts{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
-.mini{font:inherit;font-size:.85rem;font-weight:700;padding:9px 18px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.mini{font:inherit;font-size:.82rem;font-weight:700;padding:8px 15px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
 .mini:hover{transform:scale(1.06)}
 .mini:active{transform:scale(.94)}
 .mini.solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .card:hover .mini.solid{background:var(--bg);color:var(--fg);border-color:var(--bg)}
-.modal{position:fixed;left:50%;top:50%;width:min(420px,calc(100vw - 28px));max-height:calc(100vh - 40px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:36px;padding:26px 24px;z-index:52;opacity:0;pointer-events:none;transform:translate(-50%,-46%) scale(.94);transition:opacity .35s,transform .45s cubic-bezier(.3,1.5,.5,1)}
+.modal{position:fixed;left:50%;top:50%;width:min(460px,calc(100vw - 28px));max-height:calc(100vh - 40px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:36px;padding:26px 24px;z-index:52;opacity:0;pointer-events:none;transform:translate(-50%,-46%) scale(.94);transition:opacity .35s,transform .45s cubic-bezier(.3,1.5,.5,1)}
 .modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
-.modal h3{margin:0 0 16px;display:flex;justify-content:space-between;align-items:center;font-size:1.5rem;letter-spacing:-.03em}
-.modal .seg{margin-bottom:6px}
-.modal form{margin-top:16px}
-.modal p{margin:12px 0 0}
-.modal .mini{margin-top:16px}
-.verify-box{margin-top:14px;padding:16px;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--fg)}
-.code-pill{display:inline-block;margin-top:8px;padding:6px 12px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-weight:800;letter-spacing:.12em}
-.verify-box input{margin-top:10px;padding:11px 16px;font-size:.9rem;text-transform:uppercase}
-.verify-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.verify-row .mini{margin-top:0}
+.modal h3{margin:0 0 16px;display:flex;justify-content:space-between;align-items:center;font-size:1.45rem;letter-spacing:-.03em}
+.modal .seg{margin-bottom:6px;flex-wrap:wrap}
+.modal form{margin-top:14px}
+.modal p{margin:10px 0 0}
+.modal .mini{margin-top:10px}
+.roster-list,.app-list{display:grid;gap:10px;margin-top:12px}
+.roster-item,.app-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:20px;background:var(--soft)}
+.app-card{display:block}
+.face-wrap{display:flex;align-items:center;gap:10px}
+.face{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;overflow:hidden;flex:none}
+.face img{width:100%;height:100%;object-fit:cover;display:block}
+.clan-banner{width:100%;max-height:160px;object-fit:cover;border-radius:22px;border:1px solid var(--line);margin-top:10px;display:block}
+.chk{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.9rem;font-weight:600}
+.chk input{width:auto;margin:0}
+.divider{height:1px;background:var(--line);margin:18px 0}
 </style>
 </head>
 <body>
@@ -209,6 +215,7 @@ aside h3{margin:0 0 14px;font-size:1.5rem;letter-spacing:-.03em;display:flex;jus
       <input id="cn" placeholder="Clan name" maxlength="24" aria-label="Clan name" autocomplete="off">
       <input id="ct" placeholder="Clan tag (2–5 letters)" maxlength="5" aria-label="Clan tag" autocomplete="off">
       <textarea id="cd" rows="3" maxlength="140" placeholder="About your clan" aria-label="About your clan"></textarea>
+      <label class="chk"><input id="clooking" type="checkbox" checked> Looking for members</label>
       <button>Register clan</button>
     </form>
     <div id="clanMsg" class="note"></div>
@@ -217,8 +224,8 @@ aside h3{margin:0 0 14px;font-size:1.5rem;letter-spacing:-.03em;display:flex;jus
 <footer>© 2026 cflocn</footer>
 
 <div class="scrim" id="mscrim"></div>
-<div class="modal" id="modal" role="dialog" aria-label="Account">
-  <h3>Account <button class="btn" id="mclose" aria-label="Close">✕</button></h3>
+<div class="modal" id="modal" role="dialog" aria-label="Dialog">
+  <h3 id="mtitle">Account <button class="btn" id="mclose" aria-label="Close">✕</button></h3>
   <div id="mbody"></div>
 </div>
 <div class="scrim" id="scrim"></div>
@@ -233,6 +240,7 @@ aside h3{margin:0 0 14px;font-size:1.5rem;letter-spacing:-.03em;display:flex;jus
 
 <script>
 (function(){
+  var OWNER_CODE='cflocn-owner';
   var R=document.documentElement,$=function(i){return document.getElementById(i)};
   window.addEventListener('error',function(ev){
     var st=$('status');
@@ -277,7 +285,7 @@ aside h3{margin:0 0 14px;font-size:1.5rem;letter-spacing:-.03em;display:flex;jus
     c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')});
   });
 
-  var STORE_MEMBERS='cflocn_members_v2',STORE_CLANS='cflocn_clans_v2',STORE_SESSION='cflocn_session_v2';
+  var STORE_MEMBERS='cflocn_members_v3',STORE_CLANS='cflocn_clans_v3',STORE_SESSION='cflocn_session_v3',STORE_REPORTS='cflocn_reports_v3',STORE_BANNED='cflocn_banned_v3';
   function readJson(k,fb){try{var v=JSON.parse(localStorage.getItem(k)||'null');return Array.isArray(fb)?(Array.isArray(v)?v:fb):(v||fb)}catch(e){return fb}}
   function writeJson(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
   function getSession(){try{return localStorage.getItem(STORE_SESSION)||null}catch(e){return null}}
@@ -292,199 +300,539 @@ aside h3{margin:0 0 14px;font-size:1.5rem;letter-spacing:-.03em;display:flex;jus
     return 'fb_'+h;
   }
 
-  function genDisbandId(){
-    var digits=String(Math.floor(100000+Math.random()*900000));
-    var letters='ABCDEFGHJKLMNPQRSTUVWXYZ';
-    var l1=letters[Math.floor(Math.random()*letters.length)];
-    var l2=letters[Math.floor(Math.random()*letters.length)];
-    return digits+l1+l2;
-  }
-
   var A={
     uid:getSession(),
     members:readJson(STORE_MEMBERS,[]),
     clans:readJson(STORE_CLANS,[]),
-    disband:null,
+    reports:readJson(STORE_REPORTS,[]),
+    banned:readJson(STORE_BANNED,[]),
+    siteOwner:false,
+    view:null, // {type:'account'|'info'|'apply'|'report', clanId:..., mode:'login'|'register'}
     err:'',
-    mode:'login',
     msg:''
   };
 
   function persist(){
     writeJson(STORE_MEMBERS,A.members);
     writeJson(STORE_CLANS,A.clans);
+    writeJson(STORE_REPORTS,A.reports);
+    writeJson(STORE_BANNED,A.banned);
   }
+
   function h(t,p,c){var e=document.createElement(t);for(var k in p||{})e.setAttribute(k,p[k]);[].concat(c==null?[]:c).forEach(function(x){e.appendChild(typeof x==='string'?document.createTextNode(x):x)});return e}
   function btn(t,f,solid){var b=h('button',{class:'mini'+(solid?' solid':''),type:'button'},t);b.onclick=function(ev){ev.stopPropagation();f(ev)};return b}
   function me(){return A.uid?A.members.filter(function(m){return m.id===A.uid})[0]||null:null}
   function logged(){return !!me()}
-  function clanOf(m){return m&&m.clanId?A.clans.filter(function(c){return c.id===m.clanId})[0]||null:null}
-  function nameOf(id){var m=A.members.filter(function(x){return x.id===id})[0];return m?m.tag:'Unknown'}
+  function clanById(id){return A.clans.filter(function(c){return c.id===id})[0]||null}
+  function clanOf(m){return m&&m.clanId?clanById(m.clanId):null}
+  function memberById(id){return A.members.filter(function(x){return x.id===id})[0]||null}
+  function nameOf(id){var m=memberById(id);return m?m.tag:'Unknown'}
   function say(el,t,bad){el.textContent=t;el.className='note'+(bad?' err':'')}
-  function updMember(patch){
-    A.members=A.members.map(function(m){return m.id===A.uid?Object.assign({},m,patch):m});
-    persist();
-    renderAll();
+  function fmtDate(ts){try{return new Date(ts||Date.now()).toLocaleString()}catch(e){return 'Unknown'}}
+
+  function unknownFaceSvg(){
+    var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 24 24');
+    svg.setAttribute('width','22');
+    svg.setAttribute('height','22');
+    svg.setAttribute('fill','none');
+    svg.setAttribute('stroke','currentColor');
+    svg.setAttribute('stroke-width','2');
+    var c1=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c1.setAttribute('cx','12');c1.setAttribute('cy','9');c1.setAttribute('r','4');
+    var p1=document.createElementNS('http://www.w3.org/2000/svg','path');
+    p1.setAttribute('d','M4 20c0-3.5 3.6-5.5 8-5.5s8 2 8 5.5');
+    svg.appendChild(c1);svg.appendChild(p1);
+    return svg;
   }
 
-  function executeDisband(clanId){
-    A.clans=A.clans.filter(function(x){return x.id!==clanId});
-    A.members=A.members.map(function(x){return x.clanId===clanId?Object.assign({},x,{clanId:null}):x});
-    A.disband=null;
-    persist();
-    say($('status'),'Clan disbanded ✓');
-    renderAll();
-  }
-
-  function startDisband(clan){
-    var code=genDisbandId();
-    A.disband={
-      clanId:clan.id,
-      code:code
-    };
-    renderAll();
-    var entered=window.prompt('Enter this Disband ID code to disband '+clan.name+':\n\n'+code,'');
-    if(entered===null)return;
-    if(entered.trim().toUpperCase()===code){
-      executeDisband(clan.id);
+  function renderFace(member){
+    var box=h('div',{class:'face',title:member&&member.faceUrl?'Player face':'Unknown face'});
+    if(member&&member.faceUrl){
+      var img=h('img',{src:member.faceUrl,alt:(member.tag||'Player')+' face'});
+      img.onerror=function(){box.textContent='';box.appendChild(unknownFaceSvg())};
+      box.appendChild(img);
     }else{
-      var errEl=$('disbandErr');
-      if(errEl)errEl.textContent='ID code does not match. Enter: '+code;
+      box.appendChild(unknownFaceSvg());
     }
+    return box;
+  }
+
+  function fileToDataUrl(file,cb){
+    if(!file)return;
+    var r=new FileReader();
+    r.onload=function(){cb(String(r.result||''))};
+    r.readAsDataURL(file);
+  }
+
+  function transferLeaderAndQuit(clan,newLeaderId){
+    A.clans=A.clans.map(function(c){
+      return c.id===clan.id?Object.assign({},c,{leaderId:newLeaderId}):c;
+    });
+    A.members=A.members.map(function(m){
+      return m.id===A.uid?Object.assign({},m,{clanId:null}):m;
+    });
+    persist();
+    A.view=null;
+    say($('status'),'You stepped down and left '+clan.name+'.');
+    renderAll();
+  }
+
+  function deleteSoloClan(clan){
+    A.clans=A.clans.filter(function(c){return c.id!==clan.id});
+    A.members=A.members.map(function(m){
+      return m.clanId===clan.id?Object.assign({},m,{clanId:null}):m;
+    });
+    persist();
+    A.view=null;
+    say($('status'),'Clan '+clan.name+' deleted.');
+    renderAll();
+  }
+
+  function leaveNonLeaderClan(clan){
+    A.members=A.members.map(function(m){
+      return m.id===A.uid?Object.assign({},m,{clanId:null}):m;
+    });
+    persist();
+    A.view=null;
+    say($('status'),'Left '+clan.name+'.');
+    renderAll();
   }
 
   function renderClans(){
     var g=$('clanGrid'),st=$('status');g.textContent='';
     if(!st.textContent||st.className.indexOf('err')===-1){
-      say(st,A.err||(logged()?'Signed in as '+me().tag:'Log in or register an account to create or join clans.'),!!A.err);
+      say(st,A.err||(logged()?'Signed in as '+me().tag:'Log in or register an account to apply for or manage clans.'),!!A.err);
     }
     var m=me(),mine=clanOf(m);
-    if(!A.clans.length){g.appendChild(h('p',{class:'note'},'No clans yet. Be the first to register one below.'));return}
-    A.clans.slice().sort(function(a,b){return (a.createdAt||0)-(b.createdAt||0)}).forEach(function(c){
-      var mem=A.members.filter(function(x){return x.clanId===c.id}),acts=h('div',{class:'acts'});
+    var activeClans=A.clans.filter(function(c){return A.banned.indexOf(c.id)===-1});
+    if(!activeClans.length){g.appendChild(h('p',{class:'note'},'No clans yet. Be the first to register one below.'));return}
+
+    activeClans.slice().sort(function(a,b){return (a.createdAt||0)-(b.createdAt||0)}).forEach(function(c){
+      var leaderId=c.leaderId||c.id;
+      var mem=A.members.filter(function(x){return x.clanId===c.id});
+      var isLeader=logged()&&leaderId===A.uid;
+      var isMember=logged()&&m&&m.clanId===c.id;
+      var pendingApps=(c.apps||[]).filter(function(a){return a.status==='pending'});
+      var acts=h('div',{class:'acts'});
+
+      acts.appendChild(btn('More info...',function(){
+        A.msg='';
+        A.view={type:'info',clanId:c.id};
+        openModal();
+      }));
+
       if(logged()){
-        if(c.id===A.uid){
-          acts.appendChild(btn('Disband',function(){startDisband(c)}));
-        }
-        else if(m&&m.clanId===c.id)acts.appendChild(btn('Leave',function(){updMember({clanId:null})}));
-        else if(!mine)acts.appendChild(btn('Join',function(){updMember({clanId:c.id})},1));
-      }
-      var cardNodes=[
-        h('div',{class:'ic'},c.tag||'?'),h('h3',{},c.name||'Clan'),h('p',{},c.desc||''),
-        h('div',{class:'meta'},mem.length+' member'+(mem.length===1?'':'s')+' · led by '+nameOf(c.id)),
-        h('div',{class:'chips'},mem.slice(0,8).map(function(x){return h('span',{},x.tag||'?')})),acts
-      ];
-      if(A.disband&&A.disband.clanId===c.id){
-        var errEl=h('p',{class:'note err',id:'disbandErr'});
-        var inp=h('input',{id:'disbandCodeInput',type:'text',maxlength:'10',placeholder:'Enter ID code','aria-label':'Disband ID code',autocomplete:'off'});
-        inp.onclick=function(ev){ev.stopPropagation()};
-        inp.oninput=function(){errEl.textContent=''};
-        var confirmBtn=btn('Confirm disband',function(){
-          var val=inp.value.trim().toUpperCase();
-          if(val!==A.disband.code){
-            errEl.textContent='ID code does not match.';
-            inp.focus();
-            return;
+        if(isLeader){
+          if(mem.length<=1){
+            var delBtn=btn('Delete',function(){
+              if(delBtn.dataset.confirm!=='1'){
+                delBtn.dataset.confirm='1';
+                delBtn.textContent='Confirm delete';
+                setTimeout(function(){
+                  if(delBtn){delBtn.dataset.confirm='';delBtn.textContent='Delete'}
+                },3500);
+                return;
+              }
+              deleteSoloClan(c);
+            });
+            acts.appendChild(delBtn);
+          }else{
+            acts.appendChild(btn('Quit',function(){
+              A.msg='';
+              A.view={type:'quit',clanId:c.id};
+              openModal();
+            }));
           }
-          executeDisband(c.id);
-        },1);
-        var cancelBtn=btn('Cancel',function(){A.disband=null;renderAll()});
-        var box=h('div',{class:'verify-box'},[
-          h('b',{},'Disband ID Verification'),
-          h('div',{class:'code-pill'},A.disband.code),
-          inp,
-          h('div',{class:'verify-row'},[confirmBtn,cancelBtn]),
-          errEl
-        ]);
-        box.onclick=function(ev){ev.stopPropagation()};
-        cardNodes.push(box);
+        }else if(isMember){
+          acts.appendChild(btn('Leave',function(){leaveNonLeaderClan(c)}));
+        }else if(!mine){
+          var alreadyApplied=(c.apps||[]).some(function(a){return a.uid===A.uid&&a.status==='pending'});
+          if(alreadyApplied){
+            acts.appendChild(h('span',{class:'meta'},'Application sent'));
+          }else if(c.lookingForMembers!==false){
+            acts.appendChild(btn('Ask to join',function(){
+              A.msg='';
+              A.view={type:'apply',clanId:c.id};
+              openModal();
+            },1));
+          }else{
+            acts.appendChild(h('span',{class:'meta'},'Not recruiting'));
+          }
+        }
+        if(!isLeader){
+          acts.appendChild(btn('Report PFP',function(){
+            A.msg='';
+            A.view={type:'report',clanId:c.id};
+            openModal();
+          }));
+        }
       }
-      g.appendChild(h('div',{class:'card'},cardNodes));
+
+      var ic=h('div',{class:'ic'});
+      if(c.pfpUrl){
+        var img=h('img',{src:c.pfpUrl,alt:(c.name||'Clan')+' PFP'});
+        img.onerror=function(){ic.textContent=c.tag||'?'};
+        ic.appendChild(img);
+      }else{
+        ic.textContent=c.tag||'?';
+      }
+
+      g.appendChild(h('div',{class:'card'},[
+        ic,
+        h('h3',{},c.name||'Clan'),
+        h('p',{},c.desc||''),
+        h('div',{class:'meta'},
+          mem.length+' member'+(mem.length===1?'':'s')+
+          ' · leader: '+nameOf(leaderId)+
+          ' · '+(c.lookingForMembers!==false?'Looking for members':'Roster closed')+
+          (isLeader&&pendingApps.length?' · '+pendingApps.length+' request(s)':'')
+        ),
+        h('div',{class:'chips'},mem.slice(0,8).map(function(x){return h('span',{},x.tag||'?')})),
+        acts
+      ]));
     });
   }
 
   var modal=$('modal'),ms=$('mscrim');
-  function openModal(mode){if(mode)A.mode=mode;A.msg='';modal.classList.add('open');ms.classList.add('open');renderModal()}
-  function closeModal(){modal.classList.remove('open');ms.classList.remove('open')}
-  function tab(m,t){var x=h('button',{type:'button','aria-pressed':String(A.mode===m)},t);x.onclick=function(){A.mode=m;A.msg='';renderModal()};return x}
+  function openModal(){modal.classList.add('open');ms.classList.add('open');renderModal()}
+  function closeModal(){A.view=null;A.msg='';modal.classList.remove('open');ms.classList.remove('open')}
+  function tab(m,t){var x=h('button',{type:'button','aria-pressed':String(A.view&&A.view.mode===m)},t);x.onclick=function(){A.view.mode=m;A.msg='';renderModal()};return x}
+
   function renderModal(){
-    var b=$('mbody');b.textContent='';
-    if(logged()){
-      var m=me(),c=clanOf(m);
-      b.appendChild(h('p',{},'Signed in as '+m.tag));
-      b.appendChild(h('p',{class:'note'},c?'Clan: '+c.name+' ['+c.tag+']':'No clan yet. Join one or register your own.'));
-      b.appendChild(btn('Log out',function(){A.uid=null;A.disband=null;setSession(null);renderAll()}));
+    var b=$('mbody'),titleEl=$('mtitle');
+    b.textContent='';
+    var closeBtn=h('button',{class:'btn',id:'mclose','aria-label':'Close'},'✕');
+    closeBtn.onclick=closeModal;
+
+    var v=A.view||{type:'account',mode:'login'};
+
+    if(v.type==='info'){
+      var c=clanById(v.clanId);
+      if(!c){closeModal();return}
+      var leaderId=c.leaderId||c.id;
+      var isLeader=logged()&&leaderId===A.uid;
+      var mem=A.members.filter(function(x){return x.clanId===c.id});
+      titleEl.textContent='';titleEl.appendChild(document.createTextNode(c.name||'Clan info'));titleEl.appendChild(closeBtn);
+
+      if(c.pfpUrl){
+        b.appendChild(h('img',{class:'clan-banner',src:c.pfpUrl,alt:c.name+' profile'}));
+      }
+      b.appendChild(h('p',{},c.desc||'No description provided.'));
+      b.appendChild(h('p',{class:'note'},'Created: '+fmtDate(c.createdAt)));
+      b.appendChild(h('p',{class:'note'},'Status: '+(c.lookingForMembers!==false?'Looking for members':'Not looking for members')));
+      b.appendChild(h('p',{class:'note'},'Leader: '+nameOf(leaderId)));
+
+      if(isLeader){
+        var lookChk=h('input',{type:'checkbox'});
+        lookChk.checked=c.lookingForMembers!==false;
+        var lookRow=h('label',{class:'chk'},[lookChk,'Looking for members']);
+        lookChk.onchange=function(){
+          A.clans=A.clans.map(function(x){return x.id===c.id?Object.assign({},x,{lookingForMembers:lookChk.checked}):x});
+          persist();renderAll();
+        };
+        b.appendChild(lookRow);
+
+        b.appendChild(h('p',{class:'note'},'Team profile image (Leader only):'));
+        var pfpInput=h('input',{type:'text',placeholder:'Image URL or pick file below',value:c.pfpUrl||''});
+        var pfpFile=h('input',{type:'file',accept:'image/*'});
+        pfpFile.onchange=function(){
+          fileToDataUrl(pfpFile.files[0],function(url){pfpInput.value=url});
+        };
+        var savePfpBtn=btn('Save team image',function(){
+          A.clans=A.clans.map(function(x){return x.id===c.id?Object.assign({},x,{pfpUrl:pfpInput.value.trim()}):x});
+          persist();A.msg='Team profile image updated ✓';renderAll();
+        },1);
+        b.appendChild(pfpInput);
+        b.appendChild(pfpFile);
+        b.appendChild(savePfpBtn);
+      }
+
+      b.appendChild(h('p',{class:'note'},'Team members ('+mem.length+'):'));
+      var rList=h('div',{class:'roster-list'});
+      mem.forEach(function(x){
+        var rowRight=h('div',{class:'acts'});
+        if(x.id===leaderId){
+          rowRight.appendChild(h('span',{class:'meta'},'Leader'));
+        }else if(isLeader){
+          var rmBtn=btn('Remove player',function(){
+            A.members=A.members.map(function(m){return m.id===x.id?Object.assign({},m,{clanId:null}):m});
+            persist();A.msg='Removed '+x.tag+' from the team.';renderAll();
+          });
+          rowRight.appendChild(rmBtn);
+        }
+        rList.appendChild(h('div',{class:'roster-item'},[
+          h('div',{class:'face-wrap'},[
+            renderFace(x),
+            h('div',{},[h('b',{},x.tag||'?')])
+          ]),
+          rowRight
+        ]));
+      });
+      b.appendChild(rList);
+
+      if(isLeader){
+        var pending=(c.apps||[]).filter(function(a){return a.status==='pending'});
+        b.appendChild(h('p',{class:'note'},'Join requests ('+pending.length+'):'));
+        var aList=h('div',{class:'app-list'});
+        if(!pending.length){
+          aList.appendChild(h('p',{class:'note'},'No pending join requests.'));
+        }else{
+          pending.forEach(function(ap){
+            var applicant=memberById(ap.uid);
+            var appCard=h('div',{class:'app-card'},[
+              h('div',{class:'face-wrap'},[
+                renderFace(applicant),
+                h('b',{},ap.tag||(applicant?applicant.tag:'Player'))
+              ]),
+              h('p',{class:'note'},'Good at: '+(ap.skills||'-')),
+              h('p',{class:'note'},'Wants to do: '+(ap.goals||'-')),
+              h('p',{class:'note'},'Video proof: '+(ap.video||'None provided')),
+              h('div',{class:'acts'},[
+                btn('Join player',function(){
+                  var targetMember=memberById(ap.uid);
+                  if(targetMember&&!targetMember.clanId){
+                    A.members=A.members.map(function(m){return m.id===ap.uid?Object.assign({},m,{clanId:c.id}):m});
+                  }
+                  A.clans=A.clans.map(function(x){
+                    if(x.id!==c.id)return x;
+                    var nextApps=(x.apps||[]).map(function(item){return item.id===ap.id?Object.assign({},item,{status:'accepted'}):item});
+                    return Object.assign({},x,{apps:nextApps});
+                  });
+                  persist();A.msg=(ap.tag||'Player')+' joined the team ✓';renderAll();
+                },1),
+                btn('Decline',function(){
+                  A.clans=A.clans.map(function(x){
+                    if(x.id!==c.id)return x;
+                    var nextApps=(x.apps||[]).map(function(item){return item.id===ap.id?Object.assign({},item,{status:'declined'}):item});
+                    return Object.assign({},x,{apps:nextApps});
+                  });
+                  persist();renderAll();
+                })
+              ])
+            ]);
+            aList.appendChild(appCard);
+          });
+        }
+        b.appendChild(aList);
+      }
+      if(A.msg)b.appendChild(h('p',{class:'note err'},A.msg));
       return;
     }
-    b.appendChild(h('div',{class:'seg'},[tab('login','Log in'),tab('register','Register')]));
-    if(A.mode==='login'){
-      var lf=h('form',{},[
-        h('input',{id:'lgt',placeholder:'Gamertag',maxlength:'16','aria-label':'Gamertag',autocomplete:'username'}),
-        h('input',{id:'lpw',type:'password',placeholder:'Password',maxlength:'64','aria-label':'Password',autocomplete:'current-password'}),
-        h('button',{},'Log in')
+
+    if(v.type==='quit'){
+      var c=clanById(v.clanId);
+      if(!c){closeModal();return}
+      var others=A.members.filter(function(x){return x.clanId===c.id&&x.id!==A.uid});
+      titleEl.textContent='';titleEl.appendChild(document.createTextNode('Quit '+c.name));titleEl.appendChild(closeBtn);
+      b.appendChild(h('p',{},'Choose who will get your spot as leader before you quit:'));
+      var sel=h('select',{'aria-label':'New leader'});
+      others.forEach(function(o){
+        sel.appendChild(h('option',{value:o.id},o.tag||'Member'));
+      });
+      b.appendChild(sel);
+      b.appendChild(btn('Confirm quit',function(){
+        if(!sel.value)return;
+        transferLeaderAndQuit(c,sel.value);
+      },1));
+      return;
+    }
+
+    if(v.type==='apply'){
+      var c=clanById(v.clanId);
+      if(!c||!logged()){closeModal();return}
+      titleEl.textContent='';titleEl.appendChild(document.createTextNode('Apply to '+c.name));titleEl.appendChild(closeBtn);
+      var f=h('form',{},[
+        h('textarea',{id:'apSkills',rows:'2',placeholder:'What are you good at?',required:'required'}),
+        h('textarea',{id:'apGoals',rows:'2',placeholder:'Things you want to do for the team',required:'required'}),
+        h('input',{id:'apVideo',type:'text',placeholder:'Video link / clip of you doing great',required:'required'}),
+        h('button',{},'Send request to owner')
       ]);
-      lf.onsubmit=async function(e){
+      f.onsubmit=function(e){
         e.preventDefault();
-        var t=$('lgt').value.trim(),p=$('lpw').value;
-        if(!t||!p){A.msg='Enter your gamertag and password.';renderModal();return}
-        var found=A.members.filter(function(x){return (x.tag||'').toLowerCase()===t.toLowerCase()})[0];
-        if(!found){A.msg='Account not found. Register first.';renderModal();return}
-        var hsh=await hashPass(p);
-        if(found.passHash!==hsh){A.msg='Incorrect password.';renderModal();return}
-        A.uid=found.id;
-        setSession(found.id);
-        A.msg='';
-        renderAll();
-        closeModal();
-      };
-      b.appendChild(lf);
-    }else{
-      var rf=h('form',{},[
-        h('input',{id:'gt',placeholder:'Gamertag (3–16 characters)',maxlength:'16','aria-label':'Gamertag',autocomplete:'username'}),
-        h('input',{id:'pw',type:'password',placeholder:'Password (6+ characters)',maxlength:'64','aria-label':'Password',autocomplete:'new-password'}),
-        h('input',{id:'pw2',type:'password',placeholder:'Confirm password',maxlength:'64','aria-label':'Confirm password',autocomplete:'new-password'}),
-        h('button',{},'Create account')
-      ]);
-      rf.onsubmit=async function(e){
-        e.preventDefault();
-        var t=$('gt').value.trim(),p=$('pw').value,p2=$('pw2').value;
-        if(!/^[A-Za-z0-9_.-]{3,16}$/.test(t)){A.msg='Gamertag: 3–16 letters, numbers or _ . -';renderModal();return}
-        if(A.members.some(function(x){return (x.tag||'').toLowerCase()===t.toLowerCase()})){A.msg='That gamertag is taken.';renderModal();return}
-        if(p.length<6){A.msg='Password needs at least 6 characters.';renderModal();return}
-        if(p!==p2){A.msg='Passwords do not match.';renderModal();return}
-        var id='u_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7);
-        var hsh=await hashPass(p);
-        A.members.push({id:id,tag:t,passHash:hsh,clanId:null,createdAt:Date.now()});
-        A.uid=id;
-        setSession(id);
+        var sk=$('apSkills').value.trim(),gl=$('apGoals').value.trim(),vd=$('apVideo').value.trim();
+        if(!sk||!gl||!vd){A.msg='Fill out your skills, goals, and video link.';renderModal();return}
+        A.clans=A.clans.map(function(x){
+          if(x.id!==c.id)return x;
+          var apps=(x.apps||[]).concat([{
+            id:'app_'+Date.now().toString(36),
+            uid:A.uid,
+            tag:me().tag,
+            skills:sk,
+            goals:gl,
+            video:vd,
+            status:'pending',
+            createdAt:Date.now()
+          }]);
+          return Object.assign({},x,{apps:apps});
+        });
         persist();
-        A.msg='';
-        renderAll();
+        say($('status'),'Request sent to '+nameOf(c.leaderId||c.id)+' ✓');
         closeModal();
+        renderAll();
+      };
+      b.appendChild(f);
+      if(A.msg)b.appendChild(h('p',{class:'note err'},A.msg));
+      return;
+    }
+
+    if(v.type==='report'){
+      var c=clanById(v.clanId);
+      if(!c){closeModal();return}
+      titleEl.textContent='';titleEl.appendChild(document.createTextNode('Report '+c.name));titleEl.appendChild(closeBtn);
+      var rf=h('form',{},[
+        h('textarea',{id:'repReason',rows:'3',placeholder:'Describe why the team PFP is inappropriate',required:'required'}),
+        h('button',{},'Submit report')
+      ]);
+      rf.onsubmit=function(e){
+        e.preventDefault();
+        var rs=$('repReason').value.trim();
+        if(!rs){A.msg='Enter a reason.';renderModal();return}
+        A.reports.push({
+          id:'rep_'+Date.now().toString(36),
+          clanId:c.id,
+          clanName:c.name,
+          pfpUrl:c.pfpUrl||'',
+          by:logged()?me().tag:'Guest',
+          reason:rs,
+          createdAt:Date.now()
+        });
+        persist();
+        say($('status'),'Report submitted for site owner review.');
+        closeModal();
+        renderAll();
       };
       b.appendChild(rf);
+      if(A.msg)b.appendChild(h('p',{class:'note err'},A.msg));
+      return;
     }
+
+    // Default: Account & Site Owner modal
+    titleEl.textContent='';titleEl.appendChild(document.createTextNode('Account'));titleEl.appendChild(closeBtn);
+    if(logged()){
+      var m=me(),c=clanOf(m);
+      b.appendChild(h('div',{class:'face-wrap'},[renderFace(m),h('b',{},m.tag)]));
+      b.appendChild(h('p',{class:'note'},c?'Clan: '+c.name+' ['+c.tag+']':'No clan yet.'));
+
+      b.appendChild(h('p',{class:'note'},'Your face / profile picture (shows unknown face if empty):'));
+      var faceInp=h('input',{type:'text',placeholder:'Image URL or upload photo',value:m.faceUrl||''});
+      var faceFile=h('input',{type:'file',accept:'image/*'});
+      faceFile.onchange=function(){fileToDataUrl(faceFile.files[0],function(url){faceInp.value=url})};
+      b.appendChild(faceInp);
+      b.appendChild(faceFile);
+      b.appendChild(btn('Save my face',function(){
+        A.members=A.members.map(function(x){return x.id===A.uid?Object.assign({},x,{faceUrl:faceInp.value.trim()}):x});
+        persist();A.msg='Face updated ✓';renderAll();
+      },1));
+
+      b.appendChild(btn('Log out',function(){A.uid=null;setSession(null);A.msg='';renderAll()}));
+    }else{
+      var mode=v.mode||'login';
+      b.appendChild(h('div',{class:'seg'},[tab('login','Log in'),tab('register','Register')]));
+      if(mode==='login'){
+        var lf=h('form',{},[
+          h('input',{id:'lgt',placeholder:'Gamertag',maxlength:'16','aria-label':'Gamertag',autocomplete:'username'}),
+          h('input',{id:'lpw',type:'password',placeholder:'Password',maxlength:'64','aria-label':'Password',autocomplete:'current-password'}),
+          h('button',{},'Log in')
+        ]);
+        lf.onsubmit=async function(e){
+          e.preventDefault();
+          var t=$('lgt').value.trim(),p=$('lpw').value;
+          if(!t||!p){A.msg='Enter your gamertag and password.';renderModal();return}
+          var found=A.members.filter(function(x){return (x.tag||'').toLowerCase()===t.toLowerCase()})[0];
+          if(!found){A.msg='Account not found. Register first.';renderModal();return}
+          var hsh=await hashPass(p);
+          if(found.passHash!==hsh){A.msg='Incorrect password.';renderModal();return}
+          A.uid=found.id;setSession(found.id);A.msg='';renderAll();closeModal();
+        };
+        b.appendChild(lf);
+      }else{
+        var rf=h('form',{},[
+          h('input',{id:'gt',placeholder:'Gamertag (3–16 characters)',maxlength:'16','aria-label':'Gamertag',autocomplete:'username'}),
+          h('input',{id:'pw',type:'password',placeholder:'Password (6+ characters)',maxlength:'64','aria-label':'Password',autocomplete:'new-password'}),
+          h('input',{id:'pw2',type:'password',placeholder:'Confirm password',maxlength:'64','aria-label':'Confirm password',autocomplete:'new-password'}),
+          h('button',{},'Create account')
+        ]);
+        rf.onsubmit=async function(e){
+          e.preventDefault();
+          var t=$('gt').value.trim(),p=$('pw').value,p2=$('pw2').value;
+          if(!/^[A-Za-z0-9_.-]{3,16}$/.test(t)){A.msg='Gamertag: 3–16 letters, numbers or _ . -';renderModal();return}
+          if(A.members.some(function(x){return (x.tag||'').toLowerCase()===t.toLowerCase()})){A.msg='That gamertag is taken.';renderModal();return}
+          if(p.length<6){A.msg='Password needs at least 6 characters.';renderModal();return}
+          if(p!==p2){A.msg='Passwords do not match.';renderModal();return}
+          var id='u_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7);
+          var hsh=await hashPass(p);
+          A.members.push({id:id,tag:t,passHash:hsh,clanId:null,faceUrl:'',createdAt:Date.now()});
+          A.uid=id;setSession(id);persist();A.msg='';renderAll();closeModal();
+        };
+        b.appendChild(rf);
+      }
+    }
+
+    b.appendChild(h('div',{class:'divider'}));
+    b.appendChild(h('b',{},'Site Owner (Reports & Bans)'));
+    if(!A.siteOwner){
+      var ocInp=h('input',{type:'password',placeholder:'Owner passcode ('+OWNER_CODE+')'});
+      b.appendChild(ocInp);
+      b.appendChild(btn('Unlock owner panel',function(){
+        if(ocInp.value===OWNER_CODE){A.siteOwner=true;A.msg='';renderModal()}
+        else{A.msg='Wrong owner passcode.';renderModal()}
+      }));
+    }else{
+      b.appendChild(h('p',{class:'note'},'PFP reports ('+A.reports.length+'):'));
+      if(!A.reports.length){
+        b.appendChild(h('p',{class:'note'},'No PFP reports yet.'));
+      }else{
+        A.reports.forEach(function(rp){
+          var alreadyBanned=A.banned.indexOf(rp.clanId)!==-1;
+          var rCard=h('div',{class:'app-card'},[
+            h('b',{},rp.clanName+' · reported by '+rp.by),
+            h('p',{class:'note'},'Reason: '+rp.reason),
+            rp.pfpUrl?h('p',{class:'note'},'PFP: '+rp.pfpUrl):null,
+            h('div',{class:'acts'},[
+              alreadyBanned
+                ?h('span',{class:'meta'},'Banned')
+                :btn('Ban team',function(){
+                    A.banned.push(rp.clanId);
+                    A.members=A.members.map(function(x){return x.clanId===rp.clanId?Object.assign({},x,{clanId:null}):x});
+                    persist();A.msg='Banned '+rp.clanName+' ✓';renderAll();
+                  },1)
+            ])
+          ].filter(Boolean));
+          b.appendChild(rCard);
+        });
+      }
+      b.appendChild(btn('Lock owner panel',function(){A.siteOwner=false;renderModal()}));
+    }
+
     if(A.msg)b.appendChild(h('p',{class:'note err'},A.msg));
   }
+
   function renderAll(){renderClans();if(modal.classList.contains('open'))renderModal()}
 
-  $('acct').onclick=function(){setMenu(false);panelOpen(false);openModal()};
+  $('acct').onclick=function(){
+    setMenu(false);panelOpen(false);A.msg='';
+    A.view={type:'account',mode:'login'};
+    openModal();
+  };
   $('mclose').onclick=ms.onclick=closeModal;
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
 
   $('clanForm').onsubmit=function(e){
     e.preventDefault();var o=$('clanMsg'),f=e.target;
-    if(!logged()){say(o,'Log in or register first.',1);openModal('register');return}
-    if(clanOf(me())){say(o,'Leave your current clan first.',1);return}
-    var n=$('cn').value.trim(),t=$('ct').value.trim().toUpperCase(),d=$('cd').value.trim();
+    if(!logged()){say(o,'Log in or register first.',1);A.view={type:'account',mode:'register'};openModal();return}
+    if(clanOf(me())){say(o,'Leave or quit your current clan first.',1);return}
+    var n=$('cn').value.trim(),t=$('ct').value.trim().toUpperCase(),d=$('cd').value.trim(),lk=$('clooking').checked;
     if(n.length<3||n.length>24){say(o,'Clan name needs 3–24 characters.',1);return}
     if(!/^[A-Z0-9]{2,5}$/.test(t)){say(o,'Tag needs 2–5 letters or numbers.',1);return}
-    if(A.clans.some(function(c){return (c.name||'').toLowerCase()===n.toLowerCase()||c.tag===t})){say(o,'That name or tag is taken.',1);return}
-    A.clans.push({id:A.uid,name:n,tag:t,desc:d.slice(0,140),createdAt:Date.now()});
+    if(A.clans.some(function(c){return A.banned.indexOf(c.id)===-1&&((c.name||'').toLowerCase()===n.toLowerCase()||c.tag===t)})){say(o,'That name or tag is taken.',1);return}
+    var now=Date.now();
+    A.clans.push({id:A.uid,leaderId:A.uid,name:n,tag:t,desc:d.slice(0,140),pfpUrl:'',lookingForMembers:lk,apps:[],createdAt:now});
     A.members=A.members.map(function(m){return m.id===A.uid?Object.assign({},m,{clanId:A.uid}):m});
     persist();
     say(o,'Clan registered ✓');
     f.reset();
+    $('clooking').checked=true;
     renderAll();
   };
 
