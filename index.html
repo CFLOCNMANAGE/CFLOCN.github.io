@@ -327,17 +327,18 @@ aside h3{margin:0 0 14px;font-size:1.5rem;letter-spacing:-.03em;display:flex;jus
     A.members=A.members.map(function(x){return x.clanId===clanId?Object.assign({},x,{clanId:null}):x});
     A.disband=null;
     persist();
-    say($('status'),'Clan disbanded.');
+    say($('status'),'Clan disbanded ✓');
     renderAll();
   }
 
   function startDisband(clan){
     A.disband={
       clanId:clan.id,
-      code:genDisbandId(),
-      err:''
+      code:genDisbandId()
     };
     renderAll();
+    var inp=$('disbandCodeInput');
+    if(inp)inp.focus();
   }
 
   function renderClans(){
@@ -362,12 +363,14 @@ aside h3{margin:0 0 14px;font-size:1.5rem;letter-spacing:-.03em;display:flex;jus
         h('div',{class:'chips'},mem.slice(0,8).map(function(x){return h('span',{},x.tag||'?')})),acts
       ];
       if(A.disband&&A.disband.clanId===c.id){
-        var inp=h('input',{type:'text',maxlength:'10',placeholder:'Enter ID code','aria-label':'Disband ID code',autocomplete:'off'});
+        var errEl=h('p',{class:'note err',id:'disbandErr'});
+        var inp=h('input',{id:'disbandCodeInput',type:'text',maxlength:'10',placeholder:'Enter ID code','aria-label':'Disband ID code',autocomplete:'off'});
+        inp.oninput=function(){errEl.textContent=''};
         var confirmBtn=btn('Confirm disband',function(){
           var val=inp.value.trim().toUpperCase();
           if(val!==A.disband.code){
-            A.disband.err='ID code does not match.';
-            renderAll();
+            errEl.textContent='ID code does not match.';
+            inp.focus();
             return;
           }
           executeDisband(c.id);
@@ -378,8 +381,8 @@ aside h3{margin:0 0 14px;font-size:1.5rem;letter-spacing:-.03em;display:flex;jus
           h('div',{class:'code-pill'},A.disband.code),
           inp,
           h('div',{class:'verify-row'},[confirmBtn,cancelBtn]),
-          A.disband.err?h('p',{class:'note err'},A.disband.err):null
-        ].filter(Boolean));
+          errEl
+        ]);
         cardNodes.push(box);
       }
       g.appendChild(h('div',{class:'card'},cardNodes));
