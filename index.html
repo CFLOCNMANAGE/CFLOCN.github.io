@@ -145,6 +145,7 @@ aside h3{margin:0 0 14px;font-size:1.5rem;letter-spacing:-.03em;display:flex;jus
 .modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
 .modal h3{margin:0 0 16px;display:flex;justify-content:space-between;align-items:center;font-size:1.5rem;letter-spacing:-.03em}
 .modal .seg{margin-bottom:6px}
+.modal form{margin-top:16px}
 .modal p{margin:12px 0 0}
 .modal .mini{margin-top:16px}
 </style>
@@ -184,7 +185,7 @@ aside h3{margin:0 0 14px;font-size:1.5rem;letter-spacing:-.03em;display:flex;jus
   <section id="about" class="reveal">
     <span class="tag">About</span>
     <h2>Simple on the outside.<br>Smooth underneath.</h2>
-    <p>cflocn is a clan register. Make an account, start a clan or join one, and save your roster locally in your browser.</p>
+    <p>cflocn is a clan register. Make an account with a username and password, start a clan or join one, and manage your roster.</p>
   </section>
 
   <section id="clans">
@@ -266,20 +267,23 @@ aside h3{margin:0 0 14px;font-size:1.5rem;letter-spacing:-.03em;display:flex;jus
     c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')});
   });
 
-  var STORE_MEMBERS='cflocn_members_v1',STORE_CLANS='cflocn_clans_v1',STORE_UID='cflocn_uid_v1',STORE_OUT='cflocn_out_v1';
+  var STORE_MEMBERS='cflocn_members_v2',STORE_CLANS='cflocn_clans_v2',STORE_SESSION='cflocn_session_v2';
   function readJson(k,fb){try{var v=JSON.parse(localStorage.getItem(k)||'null');return Array.isArray(fb)?(Array.isArray(v)?v:fb):(v||fb)}catch(e){return fb}}
   function writeJson(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-  function getOrCreateUid(){
-    try{
-      var id=localStorage.getItem(STORE_UID);
-      if(!id){id='u_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7);localStorage.setItem(STORE_UID,id)}
-      return id;
-    }catch(e){return 'u_local'}
+  function getSession(){try{return localStorage.getItem(STORE_SESSION)||null}catch(e){return null}}
+  function setSession(id){try{if(id)localStorage.setItem(STORE_SESSION,id);else localStorage.removeItem(STORE_SESSION)}catch(e){}}
+
+  async function hashPass(str){
+    if(window.crypto&&crypto.subtle&&window.TextEncoder){
+      var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0')}).join('');
+    }
+    var h=0;for(var i=0;i<str.length;i++){h=((h<<5)-h)+str.charCodeAt(i);h|=0}
+    return 'fb_'+h;
   }
 
   var A={
-    ready:true,
-    uid:getOrCreateUid(),
+    uid:getSession(),
     members:readJson(STORE_MEMBERS,[]),
     clans:readJson(STORE_CLANS,[]),
     err:'',
@@ -293,10 +297,8 @@ aside h3{margin:0 0 14px;font-size:1.5rem;letter-spacing:-.03em;display:flex;jus
   }
   function h(t,p,c){var e=document.createElement(t);for(var k in p||{})e.setAttribute(k,p[k]);[].concat(c==null?[]:c).forEach(function(x){e.appendChild(typeof x==='string'?document.createTextNode(x):x)});return e}
   function btn(t,f,solid){var b=h('button',{class:'mini'+(solid?' solid':''),type:'button'},t);b.onclick=f;return b}
-  function me(){return A.members.filter(function(m){return m.id===A.uid})[0]||null}
-  function isOut(){try{return localStorage.getItem(STORE_OUT)==='1'}catch(e){return false}}
-  function setOut(v){try{if(v)localStorage.setItem(STORE_OUT,'1');else localStorage.removeItem(STORE_OUT)}catch(e){}}
-  function logged(){return !!(A.ready&&me()&&!isOut())}
+  function me(){return A.uid?A.members.filter(function(m){return m.id===A.uid})[0]||null:null}
+  function logged(){return !!me()}
   function clanOf(m){return m&&m.clanId?A.clans.filter(function(c){return c.id===m.clanId})[0]||null:null}
   function nameOf(id){var m=A.members.filter(function(x){return x.id===id})[0];return m?m.tag:'Unknown'}
   function say(el,t,bad){el.textContent=t;el.className='note'+(bad?' err':'')}
@@ -308,7 +310,7 @@ aside h3{margin:0 0 14px;font-size:1.5rem;letter-spacing:-.03em;display:flex;jus
 
   function renderClans(){
     var g=$('clanGrid'),st=$('status');g.textContent='';
-    say(st,A.err||(logged()?'Signed in as '+me().tag:'Local mode — log in or register an account to manage clans.'),!!A.err);
+    say(st,A.err||(logged()?'Signed in as '+me().tag:'Log in or register an account to create or join clans.'),!!A.err);
     var m=me(),mine=clanOf(m);
     if(!A.clans.length){g.appendChild(h('p',{class:'note'},'No clans yet. Be the first to register one below.'));return}
     A.clans.slice().sort(function(a,b){return (a.createdAt||0)-(b.createdAt||0)}).forEach(function(c){
@@ -341,30 +343,56 @@ aside h3{margin:0 0 14px;font-size:1.5rem;letter-spacing:-.03em;display:flex;jus
       var m=me(),c=clanOf(m);
       b.appendChild(h('p',{},'Signed in as '+m.tag));
       b.appendChild(h('p',{class:'note'},c?'Clan: '+c.name+' ['+c.tag+']':'No clan yet. Join one or register your own.'));
-      b.appendChild(btn('Log out',function(){setOut(1);renderAll()}));
+      b.appendChild(btn('Log out',function(){A.uid=null;setSession(null);renderAll()}));
       return;
     }
     b.appendChild(h('div',{class:'seg'},[tab('login','Log in'),tab('register','Register')]));
     if(A.mode==='login'){
-      b.appendChild(h('p',{class:'note'},'Saved locally in this browser for testing.'));
-      b.appendChild(btn('Log in',function(){
-        if(!me()){A.mode='register';A.msg='No account found on this device. Register first.';renderModal();return}
-        setOut(0);renderAll();closeModal();
-      },1));
-    }else{
-      var f=h('form',{},[h('input',{id:'gt',placeholder:'Gamertag (3–16 characters)',maxlength:'16','aria-label':'Gamertag',autocomplete:'off'}),h('button',{},'Create account')]);
-      f.onsubmit=function(e){
-        e.preventDefault();var t=$('gt').value.trim();
-        if(me()){setOut(0);renderAll();closeModal();return}
-        if(!/^[A-Za-z0-9_.-]{3,16}$/.test(t)){A.msg='Use 3–16 letters, numbers or _ . -';renderModal();return}
-        if(A.members.some(function(x){return (x.tag||'').toLowerCase()===t.toLowerCase()})){A.msg='That gamertag is taken.';renderModal();return}
-        setOut(0);
-        A.members.push({id:A.uid,tag:t,clanId:null,createdAt:Date.now()});
-        persist();
+      var lf=h('form',{},[
+        h('input',{id:'lgt',placeholder:'Gamertag',maxlength:'16','aria-label':'Gamertag',autocomplete:'username'}),
+        h('input',{id:'lpw',type:'password',placeholder:'Password',maxlength:'64','aria-label':'Password',autocomplete:'current-password'}),
+        h('button',{},'Log in')
+      ]);
+      lf.onsubmit=async function(e){
+        e.preventDefault();
+        var t=$('lgt').value.trim(),p=$('lpw').value;
+        if(!t||!p){A.msg='Enter your gamertag and password.';renderModal();return}
+        var found=A.members.filter(function(x){return (x.tag||'').toLowerCase()===t.toLowerCase()})[0];
+        if(!found){A.msg='Account not found. Register first.';renderModal();return}
+        var hsh=await hashPass(p);
+        if(found.passHash!==hsh){A.msg='Incorrect password.';renderModal();return}
+        A.uid=found.id;
+        setSession(found.id);
+        A.msg='';
         renderAll();
         closeModal();
       };
-      b.appendChild(f);
+      b.appendChild(lf);
+    }else{
+      var rf=h('form',{},[
+        h('input',{id:'gt',placeholder:'Gamertag (3–16 characters)',maxlength:'16','aria-label':'Gamertag',autocomplete:'username'}),
+        h('input',{id:'pw',type:'password',placeholder:'Password (6+ characters)',maxlength:'64','aria-label':'Password',autocomplete:'new-password'}),
+        h('input',{id:'pw2',type:'password',placeholder:'Confirm password',maxlength:'64','aria-label':'Confirm password',autocomplete:'new-password'}),
+        h('button',{},'Create account')
+      ]);
+      rf.onsubmit=async function(e){
+        e.preventDefault();
+        var t=$('gt').value.trim(),p=$('pw').value,p2=$('pw2').value;
+        if(!/^[A-Za-z0-9_.-]{3,16}$/.test(t)){A.msg='Gamertag: 3–16 letters, numbers or _ . -';renderModal();return}
+        if(A.members.some(function(x){return (x.tag||'').toLowerCase()===t.toLowerCase()})){A.msg='That gamertag is taken.';renderModal();return}
+        if(p.length<6){A.msg='Password needs at least 6 characters.';renderModal();return}
+        if(p!==p2){A.msg='Passwords do not match.';renderModal();return}
+        var id='u_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7);
+        var hsh=await hashPass(p);
+        A.members.push({id:id,tag:t,passHash:hsh,clanId:null,createdAt:Date.now()});
+        A.uid=id;
+        setSession(id);
+        persist();
+        A.msg='';
+        renderAll();
+        closeModal();
+      };
+      b.appendChild(rf);
     }
     if(A.msg)b.appendChild(h('p',{class:'note err'},A.msg));
   }
