@@ -234,6 +234,11 @@ aside h3{margin:0 0 14px;font-size:1.5rem;letter-spacing:-.03em;display:flex;jus
 <script>
 (function(){
   var R=document.documentElement,$=function(i){return document.getElementById(i)};
+  window.addEventListener('error',function(ev){
+    var st=$('status');
+    if(st){st.textContent='Script error: '+(ev.message||'unknown');st.className='note err'}
+  });
+
   var S={theme:null,motion:true,large:false};
   try{var s=JSON.parse(localStorage.getItem('cflocn')||'null');if(s)S=s}catch(e){}
   function save(){try{localStorage.setItem('cflocn',JSON.stringify(S))}catch(e){}}
@@ -332,13 +337,20 @@ aside h3{margin:0 0 14px;font-size:1.5rem;letter-spacing:-.03em;display:flex;jus
   }
 
   function startDisband(clan){
+    var code=genDisbandId();
     A.disband={
       clanId:clan.id,
-      code:genDisbandId()
+      code:code
     };
     renderAll();
-    var inp=$('disbandCodeInput');
-    if(inp)inp.focus();
+    var entered=window.prompt('Enter this Disband ID code to disband '+clan.name+':\n\n'+code,'');
+    if(entered===null)return;
+    if(entered.trim().toUpperCase()===code){
+      executeDisband(clan.id);
+    }else{
+      var errEl=$('disbandErr');
+      if(errEl)errEl.textContent='ID code does not match. Enter: '+code;
+    }
   }
 
   function renderClans(){
